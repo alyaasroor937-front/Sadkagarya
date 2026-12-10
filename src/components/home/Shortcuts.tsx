@@ -14,7 +14,7 @@ export default function Shortcuts() {
         <Link
           key={to}
           to={to}
-          className="flex flex-col items-center gap-2 p-4 bg-warm border border-line rounded-2xl hover:border-sage transition"
+        className="text-center flex flex-col items-center gap-2 p-4 bg-warm border border-line rounded-2xl hover:border-sage transition"
         >
           <Icon className="text-sage" size={28} />
           <span className="text-sm font-medium">{label}</span>
