@@ -1,1 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;700&family=Tajawal:wght@400;500;700&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --color-sage: #738675;
+  --color-forest: #344B3D;
+  --color-ivory: #F5F1E8;
+  --color-warm: #FDFCF8;
+  --color-gold: #C5A66A;
+  --color-ink: #343C37;
+  --color-muted: #666960;
+  --color-line: #E7E3D9;
+
+  --font-heading: "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "Tajawal", sans-serif;
+}
+
+body {
+  @apply bg-ivory text-ink font-body;
+}

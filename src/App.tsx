@@ -1,7 +1,14 @@
+import { BrowserRouter, Routes, Route } from 'react-router'
+import Home from './pages/Home'
+import About from './pages/About'
+
 export default function App() {
   return (
-    <h1 className="text-3xl font-bold text-center text-green-800 mt-10">
-      صدقة جارية لنشوى فوزان
-    </h1>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
