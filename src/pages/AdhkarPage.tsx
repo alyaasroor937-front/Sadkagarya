@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { morningAdhkar } from '../data/adhkar'
+import type { Dhikr } from '../data/adhkar'
 
-export default function MorningAdhkar() {
+type Props = { title: string; list: Dhikr[] }
+
+export default function AdhkarPage({ title, list }: Props) {
   const [index, setIndex] = useState(0)
   const [count, setCount] = useState(0)
-  const dhikr = morningAdhkar[index]
+  const dhikr = list[index]
 
   function goTo(newIndex: number) {
     setIndex(newIndex)
@@ -13,8 +15,8 @@ export default function MorningAdhkar() {
 
   return (
     <main className="max-w-2xl mx-auto p-4 text-center">
-      <h1 className="font-heading text-3xl font-bold text-forest">أذكار الصباح</h1>
-      <p className="text-muted my-3">{index + 1} من {morningAdhkar.length}</p>
+      <h1 className="font-heading text-3xl font-bold text-forest">{title}</h1>
+      <p className="text-muted my-3">{index + 1} من {list.length}</p>
 
       <div className="bg-warm border border-line rounded-3xl p-6">
         <p className="text-2xl leading-loose whitespace-pre-line">{dhikr.text}</p>
@@ -32,7 +34,7 @@ export default function MorningAdhkar() {
         <button disabled={index === 0} onClick={() => goTo(index - 1)} className="disabled:opacity-30">
           السابق
         </button>
-        <button disabled={index === morningAdhkar.length - 1} onClick={() => goTo(index + 1)} className="disabled:opacity-30">
+        <button disabled={index === list.length - 1} onClick={() => goTo(index + 1)} className="disabled:opacity-30">
           التالي
         </button>
       </div>
