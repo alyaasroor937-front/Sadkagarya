@@ -3,6 +3,7 @@ import { NavLink } from 'react-router'
 
 const links = [
   { to: '/', label: 'الرئيسية' },
+  { to: '/dua', label: 'الأدعية' },
   { to: '/about', label: 'عن نشوى' },
 ]
 
