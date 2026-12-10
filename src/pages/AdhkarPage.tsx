@@ -7,6 +7,7 @@ export default function AdhkarPage({ title, list }: Props) {
   const [index, setIndex] = useState(0)
   const [count, setCount] = useState(0)
   const dhikr = list[index]
+  const done = index === list.length - 1 && count === dhikr.count
 
   function goTo(newIndex: number) {
     setIndex(newIndex)
@@ -43,6 +44,14 @@ function handleCount() {
       >
         {count} / {dhikr.count}
       </button>
+      {done && (
+  <div className="mb-6 p-4 rounded-2xl bg-warm border border-gold">
+    <p className="text-lg text-forest">تقبّل الله منك، أتممت {title} 🤍</p>
+    <button onClick={() => goTo(0)} className="mt-2 text-muted underline">
+      البدء من جديد
+    </button>
+  </div>
+)}
 
       <div className="flex justify-between">
         <button disabled={index === 0} onClick={() => goTo(index - 1)} className="disabled:opacity-30">
