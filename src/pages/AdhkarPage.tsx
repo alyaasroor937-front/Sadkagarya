@@ -12,19 +12,33 @@ export default function AdhkarPage({ title, list }: Props) {
     setIndex(newIndex)
     setCount(0)
   }
+function handleCount() {
+  if (count >= dhikr.count) return
 
+  const next = count + 1
+  setCount(next)
+
+  if (next === dhikr.count && index < list.length - 1) {
+    setTimeout(() => goTo(index + 1), 400)
+  }
+}
   return (
     <main className="max-w-2xl mx-auto p-4 text-center">
       <h1 className="font-heading text-3xl font-bold text-forest">{title}</h1>
       <p className="text-muted my-3">{index + 1} من {list.length}</p>
-
+          <div className="h-2 bg-line rounded-full mb-4">
+          <div
+    className="h-2 bg-gold rounded-full transition-all"
+    style={{ width: `${((index + 1) / list.length) * 100}%` }}
+  />
+</div>
       <div className="bg-warm border border-line rounded-3xl p-6">
         <p className="text-2xl leading-loose whitespace-pre-line">{dhikr.text}</p>
         <p className="text-sm text-muted mt-4">{dhikr.source}</p>
       </div>
 
       <button
-        onClick={() => count < dhikr.count && setCount(count + 1)}
+        onClick={handleCount}
         className="w-32 h-32 my-6 rounded-full bg-forest text-warm text-2xl border-4 border-gold active:scale-95"
       >
         {count} / {dhikr.count}
