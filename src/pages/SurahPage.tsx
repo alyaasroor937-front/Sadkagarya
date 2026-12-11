@@ -14,6 +14,11 @@ export default function SurahPage() {
       .then((json) => setSurah(json.data))
       .catch(() => setError(true))
   }, [id])
+  useEffect(() => {
+  if (surah) {
+    localStorage.setItem('lastSurah', JSON.stringify({ id, name: surah.name }))
+  }
+}, [surah, id])
 
   if (error) return <p className="text-center p-6">حصلت مشكلة، تأكد من الإنترنت</p>
   if (!surah) return <p className="text-center p-6">جاري التحميل...</p>
