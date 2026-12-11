@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Dhikr } from '../data/adhkar'
 import ShareButton from '../components/ShareButton'
+import { addProgress } from '../lib/progress'
 
 type Props = { title: string; list: Dhikr[] }
 
@@ -20,9 +21,13 @@ function handleCount() {
   const next = count + 1
   setCount(next)
 
-  if (next === dhikr.count && index < list.length - 1) {
+  if (next === dhikr.count) {
+  if (index < list.length - 1) {
     setTimeout(() => goTo(index + 1), 400)
+  } else {
+    addProgress({ adhkarDone: 1 })
   }
+}
 }
   return (
     <main className="max-w-2xl mx-auto p-4 text-center">

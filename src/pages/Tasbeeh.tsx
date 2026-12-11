@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { addProgress } from '../lib/progress'
 
 const adhkar = ['سبحان الله', 'الحمد لله', 'الله أكبر', 'أستغفر الله', 'لا إله إلا الله']
 
@@ -37,7 +38,10 @@ export default function Tasbeeh() {
       </div>
 
       <button
-        onClick={() => setCounts({ ...counts, [selected]: count + 1 })}
+        onClick={() => {
+          setCounts({ ...counts, [selected]: count + 1 })
+            addProgress({ tasbeeh: 1 })
+}}
         className="w-52 h-52 rounded-full bg-forest text-warm text-6xl border-8 border-gold active:scale-95 transition"
       >
         {count}
