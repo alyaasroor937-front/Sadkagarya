@@ -1,3 +1,4 @@
+import AudioPlayer from '../components/AudioPlayer'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 
@@ -43,6 +44,7 @@ export default function SurahPage() {
           </span>
         ))}
       </p>
+      <AudioPlayer key={id} id={id!} />
     </main>
   )
 }
