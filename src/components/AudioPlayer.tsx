@@ -15,7 +15,7 @@ export default function AudioPlayer({ id }: { id: string }) {
   if (urls.length === 0) return null
 
   return (
-    <div className="sticky bottom-0 bg-warm border-t border-line p-3 mt-4">
+    <div className="sticky bottom-20 sm:bottom-0 bg-warm border-t border-line p-3 mt-4">
       <p className="text-sm text-muted mb-2">الآية {index + 1} من {urls.length}</p>
       <audio
         className="w-full"
