@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 
 type Surah = { number: number; name: string; numberOfAyahs: number }
 
@@ -21,10 +22,14 @@ export default function Quran() {
       {!error && surahs.length === 0 && <p className="text-center text-muted">جاري التحميل...</p>}
 
       {surahs.map((surah) => (
-        <div key={surah.number} className="flex justify-between items-center bg-warm border border-line rounded-2xl p-4 mb-2">
+        <Link
+          key={surah.number}
+          to={`/quran/${surah.number}`}
+          className="flex justify-between items-center bg-warm border border-line rounded-2xl p-4 mb-2"
+        >
           <span className="text-xl">{surah.number}. {surah.name}</span>
           <span className="text-sm text-muted">{surah.numberOfAyahs} آية</span>
-        </div>
+        </Link>
       ))}
     </main>
   )
