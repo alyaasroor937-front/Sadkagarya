@@ -10,6 +10,7 @@ import { sleepAdhkar } from './data/sleepAdhkar'
 import Duas from './pages/Duas'
 import Quran from './pages/Quran'
 import SurahPage from './pages/SurahPage'
+import Achievements from './pages/Achievements'
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/tasbeeh" element={<Tasbeeh />} />
         <Route path="/dua" element={<Duas />} />
+      <Route path="/achievements" element={<Achievements />} /> 
         <Route path="/quran" element={<Quran />} />
         <Route path="/quran/:id" element={<SurahPage />} />
         <Route path="/adhkar/morning" element={<AdhkarPage key="morning" title="أذكار الصباح" list={morningAdhkar} />} />
