@@ -1,11 +1,13 @@
 import { NavLink } from 'react-router'
-import { Home, BookOpen, CircleDot, HandHeart, Heart } from 'lucide-react'
+import { Home, BookOpen, CircleDot, HandHeart, Heart, Trophy } from 'lucide-react'
+
 
 const links = [
   { to: '/', label: 'الرئيسية', Icon: Home },
   { to: '/quran', label: 'القرآن', Icon: BookOpen },
   { to: '/tasbeeh', label: 'السبحة', Icon: CircleDot },
   { to: '/dua', label: 'الأدعية', Icon: HandHeart },
+  { to: '/achievements', label: 'إنجازاتي', Icon: Trophy },
   { to: '/about', label: 'عن نشوى', Icon: Heart },
 ]
 
