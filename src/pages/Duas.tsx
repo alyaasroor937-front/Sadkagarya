@@ -1,5 +1,5 @@
 import { quranDuas } from '../data/duas'
-
+import ShareButton from '../components/ShareButton'
 export default function Duas() {
   return (
     <main className="max-w-2xl mx-auto p-4 text-center">
@@ -14,6 +14,7 @@ export default function Duas() {
           >
             نسخ
           </button>
+          <ShareButton text={`${dua.text}\n${dua.source}`} />
         </div>
       ))}
     </main>

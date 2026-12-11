@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Dhikr } from '../data/adhkar'
+import ShareButton from '../components/ShareButton'
 
 type Props = { title: string; list: Dhikr[] }
 
@@ -36,6 +37,7 @@ function handleCount() {
       <div className="bg-warm border border-line rounded-3xl p-6">
         <p className="text-2xl leading-loose whitespace-pre-line">{dhikr.text}</p>
         <p className="text-sm text-muted mt-4">{dhikr.source}</p>
+        <ShareButton text={dhikr.text} />
       </div>
 
       <button
