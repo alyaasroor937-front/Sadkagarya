@@ -6,6 +6,7 @@ import Tasbeeh from './pages/Tasbeeh'
 import AdhkarPage from './pages/AdhkarPage'
 import { morningAdhkar } from './data/adhkar'
 import { eveningAdhkar } from './data/eveningAdhkar'
+import { sleepAdhkar } from './data/sleepAdhkar'
 import Duas from './pages/Duas'
 import Quran from './pages/Quran'
 import SurahPage from './pages/SurahPage'
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/quran/:id" element={<SurahPage />} />
         <Route path="/adhkar/morning" element={<AdhkarPage key="morning" title="أذكار الصباح" list={morningAdhkar} />} />
         <Route path="/adhkar/evening" element={<AdhkarPage key="evening" title="أذكار المساء" list={eveningAdhkar} />} />
+        <Route path="/adhkar/sleep" element={<AdhkarPage key="sleep" title="أذكار النوم" list={sleepAdhkar} />} />
       </Routes>
     </BrowserRouter>
   )

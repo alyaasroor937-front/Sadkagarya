@@ -1,15 +1,18 @@
 import { Link } from 'react-router'
-import { Sun, Moon, CircleDot } from 'lucide-react'
+import { Sun, Moon, CircleDot, BedDouble } from 'lucide-react'
 
 const shortcuts = [
+ 
   { to: '/adhkar/morning', label: 'أذكار الصباح', Icon: Sun },
   { to: '/adhkar/evening', label: 'أذكار المساء', Icon: Moon },
+  { to: '/adhkar/sleep', label: 'أذكار النوم', Icon: BedDouble },
   { to: '/tasbeeh', label: 'السبحة', Icon: CircleDot },
 ]
 
+
 export default function Shortcuts() {
   return (
-    <section className="max-w-2xl mx-auto m-4 grid grid-cols-3 gap-3">
+    <section className="max-w-2xl mx-auto m-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
       {shortcuts.map(({ to, label, Icon }) => (
         <Link
           key={to}
