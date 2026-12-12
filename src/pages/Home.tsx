@@ -4,6 +4,7 @@ import NashwaDua from '../components/home/NashwaDua'
 import DateCard from '../components/home/DateCard'
 import PrayerCard from '../components/home/PrayerCard'
 import VerseCard from '../components/home/VerseCard'
+import DuaCard from '../components/home/DuaCard'
 export default function Home() {
   return (
     <main className="px-4">
@@ -12,6 +13,7 @@ export default function Home() {
   <DateCard />
   <PrayerCard />
   <VerseCard />
+  <DuaCard />
 </div>
       <Shortcuts />
       <NashwaDua />

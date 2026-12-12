@@ -1,4 +1,5 @@
 // مراجع فقط (سورة:آية)، والنص بيتجاب من الـ API
+import { pickForToday } from './daily'
 export const verseRefs = [
   '2:255',
   '2:286',
@@ -21,13 +22,13 @@ export type DailyVerse = {
   number: number
 }
 
-function dayOfYear(date: Date): number {
-  const start = new Date(date.getFullYear(), 0, 0)
-  return Math.floor((date.getTime() - start.getTime()) / 86400000)
-}
+// function dayOfYear(date: Date): number {
+//   const start = new Date(date.getFullYear(), 0, 0)
+//   return Math.floor((date.getTime() - start.getTime()) / 86400000)
+// }
 
 export function getTodayRef(date: Date = new Date()): string {
-  return verseRefs[dayOfYear(date) % verseRefs.length]
+  return pickForToday(verseRefs, date)
 }
 
 export async function fetchVerse(ref: string): Promise<DailyVerse> {
