@@ -52,3 +52,13 @@ export async function fetchPrayerTimes(city: string): Promise<PrayerTimes> {
   }
   return result
 }
+export function getNextPrayer(times: PrayerTimes, now: Date = new Date()): PrayerKey {
+  const minutesNow = now.getHours() * 60 + now.getMinutes()
+  const prayers: PrayerKey[] = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']
+
+  for (const key of prayers) {
+    const [h, m] = times[key].split(':').map(Number)
+    if (h * 60 + m > minutesNow) return key
+  }
+  return 'Fajr'
+}
