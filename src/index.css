@@ -17,5 +17,5 @@
 
 body {
   @apply bg-ivory text-ink font-body;
-  @apply pb-24 sm:pb-0;
+  
 }
