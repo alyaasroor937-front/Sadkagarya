@@ -46,7 +46,7 @@ export default function MushafPage() {
 
       <QuranSections sections={groupBySurah(data.ayahs)} />
 
-      <TafsirPanel key={page} page={page} />
+     <TafsirPanel key={page} source={`page/${page}`} />
 
       <div className="flex justify-between mt-6">
         {page > 1 ? (

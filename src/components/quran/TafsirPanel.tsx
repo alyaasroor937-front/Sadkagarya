@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { groupBySurah } from '../../lib/quranText'
 import type { Ayah } from '../../lib/quranText'
 
-type Props = { page: number }
+// source مثلًا: 'page/1' أو 'surah/36'
+type Props = { source: string }
 
-export default function TafsirPanel({ page }: Props) {
+export default function TafsirPanel({ source }: Props) {
   const [open, setOpen] = useState(false)
   const [ayahs, setAyahs] = useState<Ayah[] | null>(null)
   const [loading, setLoading] = useState(false)
@@ -17,9 +18,14 @@ export default function TafsirPanel({ page }: Props) {
     if (willOpen && !ayahs && !loading) {
       setLoading(true)
       setError(false)
-      fetch(`https://api.alquran.cloud/v1/page/${page}/ar.muyassar`)
+      fetch(`https://api.alquran.cloud/v1/${source}/ar.muyassar`)
         .then((res) => res.json())
-        .then((json) => setAyahs(json.data.ayahs))
+        .then((json) => {
+          const data = json.data
+          // في رابط السورة، اسم السورة بيكون على مستوى data مش جوه كل آية
+          const fallback = data.name ? { number: data.number, name: data.name } : null
+          setAyahs(data.ayahs.map((a: Ayah) => ({ ...a, surah: a.surah ?? fallback })))
+        })
         .catch(() => setError(true))
         .finally(() => setLoading(false))
     }
