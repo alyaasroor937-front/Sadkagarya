@@ -2,17 +2,38 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { normalizeArabic } from '../lib/arabic'
 
-type Surah = { number: number; name: string; numberOfAyahs: number }
+type Surah = {
+  number: number
+  name: string
+  numberOfAyahs: number
+  revelationType: string
+}
+
+type TypeFilter = 'all' | 'Meccan' | 'Medinan'
+
+const typeLabels: Record<string, string> = {
+  Meccan: 'مكية',
+  Medinan: 'مدنية',
+}
+
+const filters: { key: TypeFilter; label: string }[] = [
+  { key: 'all', label: 'الكل' },
+  { key: 'Meccan', label: 'مكية' },
+  { key: 'Medinan', label: 'مدنية' },
+]
 
 export default function Quran() {
   const [surahs, setSurahs] = useState<Surah[]>([])
   const [error, setError] = useState(false)
   const [query, setQuery] = useState('')
+  const [typeFilter, setTypeFilter] = useState<TypeFilter>('all')
   const last = JSON.parse(localStorage.getItem('lastSurah') ?? 'null')
 
   const q = normalizeArabic(query)
   const filtered = surahs.filter(
-    (s) => normalizeArabic(s.name).includes(q) || String(s.number) === q
+    (s) =>
+      (typeFilter === 'all' || s.revelationType === typeFilter) &&
+      (normalizeArabic(s.name).includes(q) || String(s.number) === q)
   )
 
   useEffect(() => {
@@ -42,8 +63,22 @@ export default function Quran() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="ابحثي باسم السورة أو رقمها"
-        className="w-full bg-warm border border-line rounded-2xl p-3 mb-4"
+        className="w-full bg-warm border border-line rounded-2xl p-3 mb-3"
       />
+
+      <div className="flex gap-2 mb-4">
+        {filters.map((f) => (
+          <button
+            key={f.key}
+            onClick={() => setTypeFilter(f.key)}
+            className={`px-4 py-1 rounded-full border border-line text-sm ${
+              typeFilter === f.key ? 'bg-forest text-warm' : 'bg-warm'
+            }`}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
 
       {error && <p className="text-center">حصلت مشكلة، تأكد من الإنترنت</p>}
       {!error && surahs.length === 0 && (
@@ -62,7 +97,9 @@ export default function Quran() {
           <span className="text-xl">
             {surah.number}. {surah.name}
           </span>
-          <span className="text-sm text-muted">{surah.numberOfAyahs} آية</span>
+          <span className="text-sm text-muted">
+            {typeLabels[surah.revelationType] ?? ''} • {surah.numberOfAyahs} آية
+          </span>
         </Link>
       ))}
     </main>
