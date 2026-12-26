@@ -57,3 +57,31 @@ export function getStreak(wird: Wird = getWird()): number {
   }
   return streak
 }
+const PAGES_KEY = 'sadaka-wird-pages'
+
+type PagesToday = { date: string; pages: number[] }
+
+// الصفحات اللي اتحسبت النهارده (بتتصفّر مع كل يوم جديد)
+function getPagesToday(): PagesToday {
+  try {
+    const raw = localStorage.getItem(PAGES_KEY)
+    if (raw) {
+      const data = JSON.parse(raw)
+      if (data.date === todayKey() && Array.isArray(data.pages)) return data
+    }
+  } catch {
+    // لو البيانات بايظة نبدأ من الأول
+  }
+  return { date: todayKey(), pages: [] }
+}
+
+// بتسجّل صفحة كمقروءة النهارده، ومبتحسبهاش تاني لو اتسجلت قبل كده
+export function markPageRead(page: number): boolean {
+  const today = getPagesToday()
+  if (today.pages.includes(page)) return false
+
+  today.pages.push(page)
+  localStorage.setItem(PAGES_KEY, JSON.stringify(today))
+  changeToday(1)
+  return true
+}

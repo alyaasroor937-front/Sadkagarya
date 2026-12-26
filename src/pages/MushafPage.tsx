@@ -3,8 +3,10 @@ import { Link, useParams } from 'react-router'
 import QuranSections from '../components/quran/QuranSections'
 import { groupBySurah } from '../lib/quranText'
 import type { Ayah } from '../lib/quranText'
+import { markPageRead } from '../lib/wird'
 
 const TOTAL_PAGES = 604
+const READ_AFTER_MS = 10000
 
 export default function MushafPage() {
   const { id } = useParams()
@@ -21,6 +23,13 @@ export default function MushafPage() {
       .then((json) => setData({ id: id!, ayahs: json.data.ayahs }))
       .catch(() => setError(true))
   }, [id, valid])
+
+  // الصفحة تتحسب في الورد بعد ما تفضلي عليها 10 ثواني
+  useEffect(() => {
+    if (!valid) return
+    const timer = setTimeout(() => markPageRead(page), READ_AFTER_MS)
+    return () => clearTimeout(timer)
+  }, [page, valid])
 
   if (!valid) {
     return <p className="text-center p-6">رقم الصفحة لازم يكون من ١ إلى ٦٠٤</p>
