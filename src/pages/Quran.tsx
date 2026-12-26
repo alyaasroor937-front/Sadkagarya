@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { normalizeArabic } from '../lib/arabic'
 
 type Surah = {
@@ -10,7 +10,7 @@ type Surah = {
 }
 
 type TypeFilter = 'all' | 'Meccan' | 'Medinan'
-type View = 'surahs' | 'juz'
+type View = 'surahs' | 'juz' | 'pages'
 
 const typeLabels: Record<string, string> = {
   Meccan: 'مكية',
@@ -23,14 +23,22 @@ const filters: { key: TypeFilter; label: string }[] = [
   { key: 'Medinan', label: 'مدنية' },
 ]
 
+const views: { key: View; label: string }[] = [
+  { key: 'surahs', label: 'السور' },
+  { key: 'juz', label: 'الأجزاء' },
+  { key: 'pages', label: 'الصفحات' },
+]
+
 const juzList = Array.from({ length: 30 }, (_, i) => i + 1)
 
 export default function Quran() {
+  const navigate = useNavigate()
   const [surahs, setSurahs] = useState<Surah[]>([])
   const [error, setError] = useState(false)
   const [query, setQuery] = useState('')
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all')
   const [view, setView] = useState<View>('surahs')
+  const [pageInput, setPageInput] = useState('')
   const last = JSON.parse(localStorage.getItem('lastSurah') ?? 'null')
 
   const q = normalizeArabic(query)
@@ -39,6 +47,14 @@ export default function Quran() {
       (typeFilter === 'all' || s.revelationType === typeFilter) &&
       (normalizeArabic(s.name).includes(q) || String(s.number) === q)
   )
+
+  const pageNumber = Number(pageInput)
+  const pageValid = Number.isInteger(pageNumber) && pageNumber >= 1 && pageNumber <= 604
+
+  function goToPage(e: React.FormEvent) {
+    e.preventDefault()
+    if (pageValid) navigate(`/quran/page/${pageNumber}`)
+  }
 
   useEffect(() => {
     fetch('https://api.alquran.cloud/v1/surah')
@@ -63,23 +79,49 @@ export default function Quran() {
       )}
 
       <div className="flex gap-2 mb-4">
-        <button
-          onClick={() => setView('surahs')}
-          className={`flex-1 py-2 rounded-2xl border border-line ${
-            view === 'surahs' ? 'bg-forest text-warm' : 'bg-warm'
-          }`}
-        >
-          السور
-        </button>
-        <button
-          onClick={() => setView('juz')}
-          className={`flex-1 py-2 rounded-2xl border border-line ${
-            view === 'juz' ? 'bg-forest text-warm' : 'bg-warm'
-          }`}
-        >
-          الأجزاء
-        </button>
+        {views.map((v) => (
+          <button
+            key={v.key}
+            onClick={() => setView(v.key)}
+            className={`flex-1 py-2 rounded-2xl border border-line ${
+              view === v.key ? 'bg-forest text-warm' : 'bg-warm'
+            }`}
+          >
+            {v.label}
+          </button>
+        ))}
       </div>
+
+      {view === 'pages' && (
+        <form
+          onSubmit={goToPage}
+          className="bg-warm border border-line rounded-2xl p-5 text-center"
+        >
+          <p className="mb-3">اكتبي رقم الصفحة (من ١ إلى ٦٠٤)</p>
+          <input
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={604}
+            value={pageInput}
+            onChange={(e) => setPageInput(e.target.value)}
+            placeholder="مثلًا 50"
+            className="w-32 bg-ivory border border-line rounded-xl p-2 text-center mb-3"
+          />
+          {pageInput !== '' && !pageValid && (
+            <p className="text-sm text-muted mb-3">الرقم لازم يكون بين ١ و ٦٠٤</p>
+          )}
+          <div>
+            <button
+              type="submit"
+              disabled={!pageValid}
+              className="px-6 py-2 rounded-full bg-forest text-warm disabled:opacity-30"
+            >
+              اذهبي للصفحة
+            </button>
+          </div>
+        </form>
+      )}
 
       {view === 'juz' &&
         juzList.map((n) => (
