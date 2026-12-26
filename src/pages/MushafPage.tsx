@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import QuranSections from '../components/quran/QuranSections'
+import TafsirPanel from '../components/quran/TafsirPanel'
 import { groupBySurah } from '../lib/quranText'
 import type { Ayah } from '../lib/quranText'
 import { markPageRead } from '../lib/wird'
@@ -44,6 +45,8 @@ export default function MushafPage() {
       </h1>
 
       <QuranSections sections={groupBySurah(data.ayahs)} />
+
+      <TafsirPanel key={page} page={page} />
 
       <div className="flex justify-between mt-6">
         {page > 1 ? (
