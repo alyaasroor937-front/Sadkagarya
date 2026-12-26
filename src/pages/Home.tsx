@@ -5,11 +5,13 @@ import DateCard from '../components/home/DateCard'
 import PrayerCard from '../components/home/PrayerCard'
 import VerseCard from '../components/home/VerseCard'
 import DuaCard from '../components/home/DuaCard'
+import ContinueCard from '../components/home/ContinueCard'
 export default function Home() {
   return (
     <main className="px-4">
       <Hero />
       <div className="max-w-2xl mx-auto m-4 space-y-4">
+          <ContinueCard />
   <DateCard />
   <PrayerCard />
   <VerseCard />
