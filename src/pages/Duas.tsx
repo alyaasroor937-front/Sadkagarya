@@ -82,7 +82,13 @@ export default function Duas() {
               />
             </button>
 
-            <p className="text-2xl leading-loose">{dua.text}</p>
+            <p
+              className={`text-2xl leading-loose ${
+                dua.kind === 'quran' ? 'font-quran leading-[2.4]' : ''
+              }`}
+            >
+              {dua.text}
+            </p>
             <p className="text-sm text-muted my-3">{dua.source}</p>
             <button
               onClick={() => navigator.clipboard.writeText(`${dua.text}\n${dua.source}`)}
