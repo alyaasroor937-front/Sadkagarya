@@ -13,6 +13,7 @@ import SurahPage from './pages/SurahPage'
 import JuzPage from './pages/JuzPage'
 import MushafPage from './pages/MushafPage'
 import Achievements from './pages/Achievements'
+import AyahTool from './pages/AyahTool'
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/tasbeeh" element={<Tasbeeh />} />
           <Route path="/dua" element={<Duas />} />
           <Route path="/achievements" element={<Achievements />} />
+          <Route path="/dev/ayah-tool" element={<AyahTool />} />
           <Route path="/quran" element={<Quran />} />
           <Route path="/quran/:id" element={<SurahPage />} />
           <Route path="/quran/juz/:id" element={<JuzPage />} />
