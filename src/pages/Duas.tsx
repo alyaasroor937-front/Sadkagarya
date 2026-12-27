@@ -1,11 +1,14 @@
 import { useState } from 'react'
+import { Heart } from 'lucide-react'
 import { quranDuas, duaTopics } from '../data/duas'
 import ShareButton from '../components/ShareButton'
 import { normalizeArabic } from '../lib/arabic'
+import { useFavorites } from '../hooks/useFavorites'
 
 export default function Duas() {
   const [query, setQuery] = useState('')
   const [topic, setTopic] = useState('all')
+  const { ids, isFavorite, toggle } = useFavorites()
 
   // المواضيع اللي فيها أدعية فعلًا بس
   const topicsInUse = Array.from(new Set(quranDuas.map((d) => d.topic)))
@@ -13,9 +16,18 @@ export default function Duas() {
   const q = normalizeArabic(query)
   const filtered = quranDuas.filter(
     (d) =>
-      (topic === 'all' || d.topic === topic) &&
+      (topic === 'all' ||
+        (topic === 'favorites' ? isFavorite(d.id) : d.topic === topic)) &&
       (normalizeArabic(d.text).includes(q) || normalizeArabic(d.source).includes(q))
   )
+
+  const tabs = ['all', 'favorites', ...topicsInUse]
+
+  function tabLabel(key: string) {
+    if (key === 'all') return 'الكل'
+    if (key === 'favorites') return `المفضلة (${ids.length.toLocaleString('ar-EG')})`
+    return duaTopics[key]
+  }
 
   return (
     <main className="max-w-2xl mx-auto p-4 text-center">
@@ -30,7 +42,7 @@ export default function Duas() {
       />
 
       <div className="flex flex-wrap justify-center gap-2 mb-4">
-        {['all', ...topicsInUse].map((key) => (
+        {tabs.map((key) => (
           <button
             key={key}
             onClick={() => setTopic(key)}
@@ -38,28 +50,50 @@ export default function Duas() {
               topic === key ? 'bg-forest text-warm' : 'bg-warm'
             }`}
           >
-            {key === 'all' ? 'الكل' : duaTopics[key]}
+            {tabLabel(key)}
           </button>
         ))}
       </div>
 
       {filtered.length === 0 && (
-        <p className="text-muted">مفيش دعاء بالاسم ده</p>
+        <p className="text-muted">
+          {topic === 'favorites' && query === ''
+            ? 'لسه ما ضفتيش أدعية للمفضلة. دوسي على القلب جنب أي دعاء.'
+            : 'مفيش دعاء بالاسم ده'}
+        </p>
       )}
 
-      {filtered.map((dua) => (
-        <div key={dua.id} className="bg-warm border border-line rounded-3xl p-6 mb-4">
-          <p className="text-2xl leading-loose">{dua.text}</p>
-          <p className="text-sm text-muted my-3">{dua.source}</p>
-          <button
-            onClick={() => navigator.clipboard.writeText(`${dua.text}\n${dua.source}`)}
-            className="px-4 py-2 rounded-full bg-forest text-warm"
+      {filtered.map((dua) => {
+        const fav = isFavorite(dua.id)
+
+        return (
+          <div
+            key={dua.id}
+            className="relative bg-warm border border-line rounded-3xl p-6 mb-4"
           >
-            نسخ
-          </button>
-          <ShareButton text={`${dua.text}\n${dua.source}`} />
-        </div>
-      ))}
+            <button
+              onClick={() => toggle(dua.id)}
+              aria-label={fav ? 'شيل من المفضلة' : 'ضيف للمفضلة'}
+              className="absolute top-4 left-4"
+            >
+              <Heart
+                size={24}
+                className={fav ? 'fill-gold text-gold' : 'text-muted'}
+              />
+            </button>
+
+            <p className="text-2xl leading-loose">{dua.text}</p>
+            <p className="text-sm text-muted my-3">{dua.source}</p>
+            <button
+              onClick={() => navigator.clipboard.writeText(`${dua.text}\n${dua.source}`)}
+              className="px-4 py-2 rounded-full bg-forest text-warm"
+            >
+              نسخ
+            </button>
+            <ShareButton text={`${dua.text}\n${dua.source}`} />
+          </div>
+        )
+      })}
     </main>
   )
 }
